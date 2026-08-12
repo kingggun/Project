@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Map</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+</head>
+
+<body>
+    
+    <!-- ===================== -->
+    <!-- 상단바 -->
+    <!-- ===================== -->
+
+    <header id="topbar">
+
+        <div class="leftMenu">
+
+            <button id="menuBtn" title="메뉴">
+                ☰
+            </button>
+
+            <h2>Travel Map</h2>
+
+        </div>
+
+        <div class="searchBox">
+
+            <input type="text"
+                id="searchInput"
+                placeholder="장소를 검색하세요">
+
+            <button id="searchBtn">
+                🔍
+            </button>
+
+        </div>
+
+        <div class="rightMenu">
+
+            <button id="locationBtn">
+                📍 현재위치
+            </button>
+<button id="loginBtn"
+onclick="showPage('loginPage');
+sidebar.classList.add('active');">
+
+로그인
+
+</button>
+
+        </div>
+
+    </header>
+
+    <!-- ===================== -->
+    <!-- 사이드바 -->
+    <!-- ===================== -->
+
+    <aside id="sidebar">
+
+    <!-- 메뉴 화면 -->
+    <div id="menuPage" class="page active">
+
+        <div class="sidebarHeader">
+
+            <h2>메뉴</h2>
+
+            <button id="closeSidebar">✕</button>
+
+        </div>
+
+    <p id="userName"></p>
+
+        <button onclick="showPage('loginPage')">
+            👤 회원가입
+        </button>
+
+        <button onclick="showPage('mypage')">
+            🏠 개인 홈
+        </button>
+
+        <button onclick="showPage('communityPage')">
+            💬 커뮤니티
+        </button>
+
+        <button onclick="showPage('favoritePage')">
+            ❤️ 즐겨찾기
+        </button>
+
+        <button id="logoutBtn" onclick="logout()">
+            🚪 로그아웃
+
+        </button>
+
+    </div>
+
+
+    <!-- 회원가입 -->
+
+    <div id="loginPage" class="page">
+
+    <button class="backBtn"
+        onclick="showPage('menuPage')">
+        ← 뒤로
+    </button>
+
+    <h2>회원가입</h2>
+
+    <input
+        type="text"
+        id="signupName"
+        placeholder="닉네임">
+
+    <input
+        type="text"
+        id="signupId"
+        placeholder="아이디">
+
+    <input
+        type="password"
+        id="signupPw"
+        placeholder="비밀번호">
+
+    <button id="signupBtn">
+        회원가입
+    </button>
+
+    <hr style="margin:20px 0;">
+
+    <h2>로그인</h2>
+
+    <input
+        type="text"
+        id="loginId"
+        placeholder="아이디">
+
+    <input
+        type="password"
+        id="loginPw"
+        placeholder="비밀번호">
+
+    <button id="loginUserBtn">
+        로그인
+    </button>
+
+</div>
+
+<!-- ===================== -->
+<!-- 개인 홈 -->
+<!-- ===================== -->
+
+<div id="mypage" class="page">
+
+    <button class="backBtn"
+        onclick="showPage('menuPage')">
+
+        ← 뒤로
+
+    </button>
+
+    <div class="profileHeader">
+
+        <img
+            src="img/profile.png"
+            class="profileImage">
+
+        <div class="profileInfo">
+
+            <h2 id="profileName">
+                사용자
+            </h2>
+
+            <p>
+                나만의 여행을 기록하는 사람 ✈️
+            </p>
+
+            <div class="profileCount">
+
+                <div>
+                    <strong id="tripCount">0</strong>
+                    <span>여행기록</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h3 class="feedTitle">
+        내 여행기록
+    </h3>
+
+    <div id="travelFeed"
+        class="travelFeed">
+
+    </div>
+
+</div>
+
+
+ <!-- ===================== -->
+<!-- 커뮤니티 -->
+<!-- ===================== -->
+
+<div id="communityPage" class="page">
+
+    <button class="backBtn"
+        onclick="showPage('menuPage')">
+
+        ← 뒤로
+
+    </button>
+
+
+    <div class="communityHeader">
+
+        <h2>커뮤니티</h2>
+
+        <button
+            id="writePostBtn"
+            class="writePostBtn">
+
+            ✏️ 글쓰기
+
+        </button>
+
+    </div>
+
+
+    <!-- 커뮤니티 글 목록 -->
+
+    <div id="communityFeed"
+        class="communityFeed">
+
+        <!-- JavaScript에서 자동 생성 -->
+
+    </div>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- 글쓰기 모달 -->
+<!-- ===================== -->
+
+<div id="postModal"
+    class="postModal">
+
+    <div class="postModalContent">
+
+
+        <div class="postModalHeader">
+
+            <h2>글쓰기</h2>
+
+            <button
+                id="closePostModal"
+                class="closePostModal">
+
+                ✕
+
+            </button>
+
+        </div>
+
+
+        <!-- 제목 -->
+
+        <label>
+
+            제목
+
+            <input
+                type="text"
+                id="postTitle"
+                placeholder="여행 이야기를 작성해보세요">
+
+        </label>
+
+
+        <!-- 내용 -->
+
+        <label>
+
+            내용
+
+            <textarea
+                id="postContent"
+                rows="8"
+                placeholder="여행에서 있었던 이야기를 자유롭게 작성해보세요."></textarea>
+
+        </label>
+
+
+        <!-- 사진 -->
+
+        <label>
+
+            사진
+
+            <input
+                type="file"
+                id="postImage"
+                accept="image/*">
+
+        </label>
+
+
+        <div class="postModalButtons">
+
+            <button
+                id="savePostBtn">
+
+                등록
+
+            </button>
+
+            <button
+                id="cancelPostBtn">
+
+                취소
+
+            </button>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+    <!-- 즐겨찾기 -->
+
+    <div id="favoritePage" class="page">
+
+        <button class="backBtn"
+        onclick="showPage('menuPage')">
+
+        ← 뒤로
+
+        </button>
+
+        <h2>즐겨찾기</h2>
+
+        <p>❤️ 저장한 장소</p>
+
+    </div>
+
+</aside>
+
+    <!-- ===================== -->
+    <!-- 지도 -->
+    <!-- ===================== -->
+
+    <main>
+
+        <div id="map"></div>
+
+    </main>
+
+    <!-- ===================== -->
+    <!-- 여행기록 -->
+    <!-- ===================== -->
+
+    <section id="reviewPanel">
+
+        <div class="reviewHeader">
+
+            <h2>내 여행기록</h2>
+
+        </div>
+
+        <div id="reviewList">
+
+            <div class="emptyReview">
+
+                아직 등록된 여행기록이 없습니다.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ===================== -->
+    <!-- 장소 등록 -->
+    <!-- ===================== -->
+
+    <div id="modal">
+
+        <div class="modalContent">
+
+            <div class="modalHeader">
+
+                <h2>여행기록 등록</h2>
+
+                <button id="closeModal">
+                    ✕
+                </button>
+
+            </div>
+
+            <label>
+
+                장소 이름
+
+                <input
+                    type="text"
+                    id="placeName"
+                    placeholder="예) 남산타워">
+
+            </label>
+
+            <label>
+
+                카테고리
+
+                <select id="category">
+
+                    <option value="기타"> 기타</option>
+
+                    <option value="맛집">🍜 맛집</option>
+
+                    <option value="카페">☕ 카페</option>
+
+                    <option value="관광지">📸 관광지</option>
+
+                    <option value="숙소">🏨 숙소</option>
+
+                    <option value="쇼핑">🛍 쇼핑</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                방문 날짜
+
+                <input
+                    type="date"
+                    id="visitDate">
+
+            </label>
+
+            <label>
+
+                별점
+
+                <select id="rating">
+
+                    <option value="5">★★★★★</option>
+
+                    <option value="4">★★★★☆</option>
+
+                    <option value="3">★★★☆☆</option>
+
+                    <option value="2">★★☆☆☆</option>
+
+                    <option value="1">★☆☆☆☆</option>
+
+                </select>
+
+            </label>
+
+            <label>
+
+                여행 후기
+
+                <textarea
+                    id="review"
+                    rows="5"
+                    placeholder="여행 후기를 입력하세요."></textarea>
+
+            </label>
+<!-- 스티커 추가 -->
+
+<label>
+    스티커 추가
+
+    <div class="stickerSection">
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="✈️">
+            ✈️
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="❤️">
+            ❤️
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="📸">
+            📸
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="🌸">
+            🌸
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="☀️">
+            ☀️
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="🌊">
+            🌊
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="🍀">
+            🍀
+        </button>
+
+        <button type="button"
+            class="stickerBtn"
+            data-sticker="🗺️">
+            🗺️
+        </button>
+
+    </div>
+
+    <div id="selectedSticker"
+        class="selectedSticker">
+
+        스티커를 선택해주세요
+
+    </div>
+
+</label>
+            <label>
+
+                사진 첨부
+
+                <input
+                    type="file"
+                    id="photo"
+                    accept="image/*">
+
+            </label>
+
+            <div class="modalButtons">
+
+                <button id="saveBtn">
+
+                    저장
+
+                </button>
+
+                <button id="cancelBtn">
+
+                    취소
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+    
+<!-- ===================== -->
+<!-- 플로팅 버튼 -->
+<!-- ===================== -->
+
+<div class="mapFloatingButtons">
+
+    <!-- 장소 등록 -->
+    <button id="addPlaceBtn" title="장소 등록">
+        ＋
+    </button>
+
+<button
+    id="mapStickerBtn"
+    title="지도 꾸미기"
+    onclick="document.getElementById('mapStickerPanel').classList.toggle('active')">
+
+    ✨
+
+</button>
+
+</div>
+
+
+<!-- ===================== -->
+<!-- 지도 스티커 패널 -->
+<!-- ===================== -->
+
+<div id="mapStickerPanel">
+
+    <div class="mapStickerHeader">
+
+        <strong>지도 꾸미기</strong>
+
+<button
+    id="closeStickerPanel"
+    onclick="document.getElementById('mapStickerPanel').classList.remove('active')">
+
+    ✕
+
+</button>
+
+    </div>
+
+    <p>
+        스티커를 선택한 후 지도에서 원하는 위치를 눌러주세요.
+    </p>
+
+    <div class="mapStickerList">
+
+        <button class="mapStickerItem" data-sticker="✈️">✈️</button>
+        <button class="mapStickerItem" data-sticker="❤️">❤️</button>
+        <button class="mapStickerItem" data-sticker="📸">📸</button>
+        <button class="mapStickerItem" data-sticker="🌸">🌸</button>
+        <button class="mapStickerItem" data-sticker="☀️">☀️</button>
+        <button class="mapStickerItem" data-sticker="🌊">🌊</button>
+        <button class="mapStickerItem" data-sticker="🍀">🍀</button>
+        <button class="mapStickerItem" data-sticker="🗺️">🗺️</button>
+        <button class="mapStickerItem" data-sticker="⭐">⭐</button>
+        <button class="mapStickerItem" data-sticker="🎈">🎈</button>
+        <button class="mapStickerItem" data-sticker="🏖️">🏖️</button>
+        <button class="mapStickerItem" data-sticker="🍜">🍜</button>
+
+    </div>
+
+    <button id="deleteStickerMode">
+        🗑️ 스티커 삭제
+    </button>
+
+</div>
+
+    <!-- ===================== -->
+    <!-- Leaflet -->
+    <!-- ===================== -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+    <!-- JS -->
+
+    <script src="js/map.js"></script>
+<script src="js/auth.js"></script>
+
+<script>
+
+showUserName();
+
+</script>
+
+
+
+</body>
+
+</html>

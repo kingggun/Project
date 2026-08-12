@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>회원가입</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <h1>🐾 회원가입</h1>
+
+    <p class="sub-title">
+        여행 아카이브를 시작해보세요.
+    </p>
+
+    <form id="signupForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="이름"
+            required
+        >
+
+        <input
+            type="text"
+            id="userId"
+            placeholder="아이디"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="이메일"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="비밀번호"
+            required
+        >
+
+        <input
+            type="password"
+            id="passwordCheck"
+            placeholder="비밀번호 확인"
+            required
+        >
+
+        <button
+            type="submit"
+            id="signupBtn"
+        >
+            회원가입
+        </button>
+
+    </form>
+
+    <p class="login-link">
+
+        이미 계정이 있으신가요?
+
+        <a href="login.html">
+            로그인
+        </a>
+
+    </p>
+
+</div>
+
+<script src="js/auth.js"></script>
+
+</body>
+
+</html>
