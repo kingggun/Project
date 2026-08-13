@@ -927,13 +927,39 @@ main{
 }
 
 
-.writePostBtn {
-    border: none;
-    background: #333;
-    color: white;
-    padding: 10px 15px;
-    border-radius: 10px;
-    cursor: pointer;
+/* =====================================
+   커뮤니티 글쓰기 버튼
+   ===================================== */
+
+.communityHeader .writePostBtn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    min-width: 100px !important;
+    height: 44px !important;
+
+    align-self: flex-end !important;
+
+    margin: 0 !important;
+    padding: 0 18px !important;
+
+    background: #333333 !important;
+    color: #ffffff !important;
+
+    border: 1px solid #333333 !important;
+    border-radius: 10px !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+
+    cursor: pointer !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18) !important;
 }
 
 
@@ -1448,16 +1474,22 @@ main{
 
 .communityHeader {
     display: flex;
-
     flex-direction: column;
 
     align-items: stretch;
-
     justify-content: flex-start;
 
     gap: 12px;
 
     margin-bottom: 20px;
+}
+
+.communityHeader h2 {
+    margin: 0;
+}
+
+.communityHeader .writePostBtn {
+    align-self: flex-end;
 }
 
 
@@ -1469,43 +1501,66 @@ main{
 
 
 /* ==========================
-   3. 커뮤니티 글쓰기 버튼
-   제목 아래쪽으로 배치
-   ========================== */
+3. 커뮤니티 글쓰기 버튼
+========================== */
 
 .communityHeader .writePostBtn {
-    width: fit-content;
+    width: fit-content !important;
+    min-width: 100px !important;
+    height: 44px !important;
 
-    align-self: flex-end;
+    align-self: flex-end !important;
 
-    margin: 0;
+    margin: 0 !important;
+    padding: 10px 18px !important;
 
-    padding: 10px 18px;
+    background: #333333 !important;
+    color: #ffffff !important;
 
-    background: #333;
-    color: white;
+    border: 1px solid #333333 !important;
+    border-radius: 10px !important;
 
-    border: 1px solid #333;
-    border-radius: 10px;
+    font-size: 14px !important;
+    font-weight: 600 !important;
 
-    font-size: 14px;
-    font-weight: 600;
+    cursor: pointer !important;
 
-    cursor: pointer;
+    opacity: 1 !important;
+    visibility: visible !important;
 
-    opacity: 1;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18) !important;
+}
+
+.communityHeader .writePostBtn:hover {
+    background: #222222 !important;
+    color: #ffffff !important;
+
+    border-color: #222222 !important;
+
+    opacity: 1 !important;
+
+    transform: translateY(-1px);
 }
 
 
-/* 글쓰기 버튼 기본 상태 */
+/* =====================================
+   커뮤니티 헤더
+   ===================================== */
 
-.communityHeader .writePostBtn:hover {
-    background: #222;
-    color: white;
+.communityHeader {
+    display: flex;
+    flex-direction: column;
 
-    transform: translateY(-1px);
+    align-items: stretch;
+    justify-content: flex-start;
 
-    opacity: 1;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.communityHeader h2 {
+    margin: 0;
 }
 
 
@@ -1923,4 +1978,477 @@ button:hover {
     color: #ffffff !important;
 
     transform: translateX(0);
+}
+
+/* ==========================
+   개인 홈 여행기록
+========================== */
+
+.travelFeed {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 15px;
+    padding-bottom: 30px;
+}
+
+
+/* 여행기록 카드 */
+
+.travelCard {
+    position: relative;
+
+    background: #ffffff;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    transition: 0.2s;
+}
+
+
+.travelCard:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+
+/* 사진 */
+
+.travelCardImage {
+    width: 100%;
+    height: 180px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+
+/* 사진이 없는 경우 */
+
+.travelCardNoImage {
+    width: 100%;
+    height: 150px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f5f5;
+
+    font-size: 45px;
+}
+
+
+/* 카드 내용 */
+
+.travelCardContent {
+    padding: 18px;
+}
+
+
+/* 장소 이름 */
+
+.travelCardTitle {
+    font-size: 20px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+
+/* 카테고리 */
+
+.travelCardCategory {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    background: #f3f3f3;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+
+    margin-bottom: 10px;
+}
+
+
+/* 날짜 */
+
+.travelCardDate {
+    font-size: 13px;
+
+    color: #888;
+
+    margin-bottom: 8px;
+}
+
+
+/* 별점 */
+
+.travelCardRating {
+    font-size: 15px;
+
+    margin-bottom: 10px;
+}
+
+
+/* 후기 */
+
+.travelCardReview {
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #444;
+
+    white-space: pre-wrap;
+
+    margin-bottom: 12px;
+}
+
+
+/* 스티커 */
+
+.travelCardSticker {
+    position: absolute;
+
+    right: 15px;
+    top: 15px;
+
+    font-size: 30px;
+
+    background: rgba(255,255,255,0.85);
+
+    border-radius: 50%;
+
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* 버튼 */
+
+.travelCardButtons {
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 12px;
+}
+
+
+.travelCardButtons button {
+    flex: 1;
+
+    padding: 9px;
+
+    border-radius: 10px;
+
+    background: #f5f5f5;
+}
+
+
+.travelCardButtons button:hover {
+    background: #eeeeee;
+}
+
+
+/* ==========================
+   여행기록 수정 모달
+========================== */
+
+.editTravelModal {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0,0,0,0.45);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 3000;
+}
+
+
+.editTravelModal.active {
+    display: flex;
+}
+
+
+.editTravelModalContent {
+    width: min(90%, 450px);
+
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 10px 35px rgba(0,0,0,0.2);
+}
+
+
+.editTravelHeader {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+
+.editTravelHeader h2 {
+    margin: 0;
+}
+
+
+.editTravelHeader button {
+    background: none;
+
+    font-size: 20px;
+}
+
+
+/* 수정 모달 입력 */
+
+.editTravelModalContent label {
+    display: block;
+
+    margin-bottom: 15px;
+
+    font-weight: 600;
+}
+
+
+.editTravelModalContent input,
+.editTravelModalContent select,
+.editTravelModalContent textarea {
+    width: 100%;
+
+    margin-top: 7px;
+
+    padding: 10px;
+
+    border: 1px solid #ddd;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+}
+
+
+/* 스티커 */
+
+.editStickerSection {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 8px;
+}
+
+
+.editStickerBtn {
+    width: 40px;
+    height: 40px;
+
+    background: #f5f5f5;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+}
+
+
+.editStickerBtn.selected {
+    background: #e8e8e8;
+
+    transform: scale(1.1);
+}
+
+
+#editSelectedSticker {
+    margin-top: 8px;
+
+    padding: 8px;
+
+    background: #f7f7f7;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+
+.editTravelButtons {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+
+.editTravelButtons button {
+    flex: 1;
+
+    padding: 12px;
+
+    border-radius: 10px;
+}
+
+/* ==========================
+   개인홈 여행기록
+========================== */
+
+#myTravelRecords {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+}
+
+.travel-record-card {
+    display: flex;
+    width: 100%;
+    min-height: 150px;
+
+    background: #fff;
+    border: 1px solid #e9e9e9;
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    transition: .2s;
+}
+
+.travel-record-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.1);
+}
+
+.travel-record-image {
+    width: 180px;
+    min-width: 180px;
+    height: 150px;
+    overflow: hidden;
+}
+
+.travel-record-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-record-image {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f3f3f3;
+    font-size: 35px;
+}
+
+.travel-record-content {
+    flex: 1;
+    padding: 18px 20px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.travel-record-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.travel-record-top h3 {
+    margin: 0 0 7px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.travel-category {
+    display: inline-block;
+
+    padding: 4px 9px;
+
+    background: #f1f1f1;
+    border-radius: 8px;
+
+    font-size: 12px;
+    color: #666;
+}
+
+.travel-record-memo {
+    margin-top: 15px;
+
+    font-size: 14px;
+    line-height: 1.5;
+    color: #555;
+}
+
+.travel-record-date {
+    margin-top: auto;
+
+    font-size: 12px;
+    color: #999;
+}
+
+.travel-edit-btn {
+    padding: 7px 12px;
+
+    background: #f5f5f5;
+    color: #555;
+
+    border-radius: 8px;
+
+    font-size: 12px;
+}
+
+.travel-edit-btn:hover {
+    background: #e9e9e9;
+}
+
+.empty-travel-record {
+    padding: 50px 20px;
+
+    text-align: center;
+
+    color: #999;
+    font-size: 14px;
 }

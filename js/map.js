@@ -1,7 +1,6 @@
-
-// =============================
+// ============================================================
 // 전역 변수
-// =============================
+// ============================================================
 
 let map;
 
@@ -11,89 +10,78 @@ let markers = [];
 
 let travelData = [];
 
+// 현재 수정 중인 여행기록의 index
+// null이면 새 기록 등록
+let editingTravelIndex = null;
 
-// =============================
+
+// ============================================================
 // 지도 생성
-// =============================
+// ============================================================
 
 map = L.map("map", {
-
     zoomControl: true
-
 }).setView(
     [37.5665, 126.9780],
     12
 );
 
 
-// OpenStreetMap 타일
+// ============================================================
+// OpenStreetMap
+// ============================================================
 
 L.tileLayer(
-
     "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-
     {
-
-        attribution:
-            "&copy; OpenStreetMap contributors",
-
+        attribution: "&copy; OpenStreetMap contributors",
         maxZoom: 19
-
     }
-
 ).addTo(map);
 
 
-// =============================
+// ============================================================
 // 지도 클릭 이벤트
-// =============================
+// ============================================================
 
-map.on(
-    "click",
-    function (e) {
+map.on("click", function (e) {
 
-        currentLatLng = {
+    currentLatLng = {
+        lat: e.latlng.lat,
+        lng: e.latlng.lng
+    };
 
-            lat: e.latlng.lat,
+    // 새 기록 등록 모드
+    editingTravelIndex = null;
 
-            lng: e.latlng.lng
+    resetSaveButton();
 
-        };
+    openModal();
 
-        openModal();
-
-    }
-);
+});
 
 
-// =============================
+// ============================================================
 // 현재 위치 버튼
-// =============================
+// ============================================================
 
 const locationBtn =
     document.getElementById("locationBtn");
 
-
 if (locationBtn) {
 
     locationBtn.addEventListener(
-
         "click",
+        function () {
 
-        () => {
-
-            if (
-                !navigator.geolocation
-            ) {
+            if (!navigator.geolocation) {
 
                 alert(
                     "현재 위치 기능을 사용할 수 없습니다."
                 );
 
                 return;
-
             }
-
 
             navigator.geolocation.getCurrentPosition(
 
@@ -105,38 +93,19 @@ if (locationBtn) {
                     const lng =
                         position.coords.longitude;
 
-
                     map.setView(
-
-                        [
-                            lat,
-                            lng
-                        ],
-
+                        [lat, lng],
                         15
-
                     );
 
-
                     L.marker(
-
-                        [
-                            lat,
-                            lng
-                        ]
-
+                        [lat, lng]
                     )
-
                         .addTo(map)
-
-                        .bindPopup(
-                            "현재 위치"
-                        )
-
+                        .bindPopup("현재 위치")
                         .openPopup();
 
                 },
-
 
                 function () {
 
@@ -149,98 +118,85 @@ if (locationBtn) {
             );
 
         }
-
     );
 
 }
 
 
-// =============================
+// ============================================================
 // 장소 추가 버튼
-// =============================
+// ============================================================
 
 const addBtn =
-    document.getElementById(
-        "addPlaceBtn"
-    );
-
+    document.getElementById("addPlaceBtn");
 
 if (addBtn) {
 
     addBtn.addEventListener(
-
         "click",
-
-        () => {
+        function () {
 
             currentLatLng = null;
+
+            editingTravelIndex = null;
+
+            resetSaveButton();
+
+            resetForm();
 
             openModal();
 
         }
-
     );
 
 }
 
 
-// =============================
-// 모달 열기
-// =============================
+// ============================================================
+// 여행기록 등록 모달 열기
+// ============================================================
 
 function openModal() {
 
     const modal =
-        document.getElementById(
-            "modal"
-        );
-
+        document.getElementById("modal");
 
     if (modal) {
 
-        modal.classList.add(
-            "active"
-        );
+        modal.classList.add("active");
 
     }
 
 }
 
 
-// =============================
-// 모달 닫기
-// =============================
+// ============================================================
+// 여행기록 등록 모달 닫기
+// ============================================================
 
 function closeModal() {
 
     const modal =
-        document.getElementById(
-            "modal"
-        );
-
+        document.getElementById("modal");
 
     if (modal) {
 
-        modal.classList.remove(
-            "active"
-        );
+        modal.classList.remove("active");
 
     }
 
 }
 
 
-const closeModalBtn =
-    document.getElementById(
-        "closeModal"
-    );
+// ============================================================
+// 모달 닫기 버튼
+// ============================================================
 
+const closeModalBtn =
+    document.getElementById("closeModal");
 
 const cancelBtn =
-    document.getElementById(
-        "cancelBtn"
-    );
-
+    document.getElementById("cancelBtn");
 
 if (closeModalBtn) {
 
@@ -248,7 +204,6 @@ if (closeModalBtn) {
         closeModal;
 
 }
-
 
 if (cancelBtn) {
 
@@ -258,15 +213,12 @@ if (cancelBtn) {
 }
 
 
-// =============================
+// ============================================================
 // 초기 데이터 불러오기
-// =============================
+// ============================================================
 
 const savedData =
-    localStorage.getItem(
-        "travelData"
-    );
-
+    localStorage.getItem("travelData");
 
 if (savedData) {
 
@@ -275,7 +227,9 @@ if (savedData) {
         travelData =
             JSON.parse(savedData);
 
-    } catch (error) {
+    }
+
+    catch (error) {
 
         console.error(
             "여행 기록 데이터를 불러오는 중 오류가 발생했습니다.",
@@ -289,84 +243,79 @@ if (savedData) {
 }
 
 
-// =====================================
-// Part 2 / 3
-// 장소 저장 + 마커 생성
-// =====================================
-
-
-// =============================
+// ============================================================
 // 저장 버튼
-// =============================
+// ============================================================
 
 const saveBtn =
-    document.getElementById(
-        "saveBtn"
-    );
-
+    document.getElementById("saveBtn");
 
 if (saveBtn) {
 
     saveBtn.addEventListener(
-
         "click",
-
-        () => {
+        function () {
 
             saveTravel();
 
         }
-
     );
 
 }
 
 
-// =============================
-// 여행 기록 저장 함수
-// =============================
+// ============================================================
+// 여행기록 저장 / 수정
+// ============================================================
 
 function saveTravel() {
 
-
-    const name =
-        document.getElementById(
-            "placeName"
-        ).value;
-
+    const placeName =
+        document.getElementById("placeName");
 
     const category =
-        document.getElementById(
-            "category"
-        ).value;
+        document.getElementById("category");
 
-
-    const date =
-        document.getElementById(
-            "visitDate"
-        ).value;
-
+    const visitDate =
+        document.getElementById("visitDate");
 
     const rating =
-        document.getElementById(
-            "rating"
-        ).value;
-
+        document.getElementById("rating");
 
     const review =
-        document.getElementById(
-            "review"
-        ).value;
-
+        document.getElementById("review");
 
     const photo =
-        document.getElementById(
-            "photo"
-        );
+        document.getElementById("photo");
 
 
-    // 이름 검사
+    const name =
+        placeName
+            ? placeName.value.trim()
+            : "";
 
+    const categoryValue =
+        category
+            ? category.value
+            : "";
+
+    const date =
+        visitDate
+            ? visitDate.value
+            : "";
+
+    const ratingValue =
+        rating
+            ? rating.value
+            : 5;
+
+    const reviewValue =
+        review
+            ? review.value
+            : "";
+
+
+    // 장소 이름 검사
     if (!name) {
 
         alert(
@@ -378,21 +327,17 @@ function saveTravel() {
     }
 
 
-    // 위치 없으면 기본 위치 사용
+    // 기본 위치
+    let lat = 37.5665;
 
-    let lat =
-        37.5665;
-
-
-    let lng =
-        126.9780;
+    let lng = 126.9780;
 
 
+    // 현재 위치가 있으면 사용
     if (currentLatLng) {
 
         lat =
             currentLatLng.lat;
-
 
         lng =
             currentLatLng.lng;
@@ -400,30 +345,33 @@ function saveTravel() {
     }
 
 
-    // 이미지 처리
+    // ========================================================
+    // 사진을 새로 선택한 경우
+    // ========================================================
 
     if (
+        photo &&
+        photo.files &&
         photo.files.length > 0
     ) {
 
         const reader =
             new FileReader();
 
-
         reader.onload =
             function (e) {
 
-                createTravelData(
+                saveOrUpdateTravel(
 
                     name,
 
-                    category,
+                    categoryValue,
 
                     date,
 
-                    rating,
+                    ratingValue,
 
-                    review,
+                    reviewValue,
 
                     e.target.result,
 
@@ -433,8 +381,7 @@ function saveTravel() {
 
                 );
 
-            }
-
+            };
 
         reader.readAsDataURL(
             photo.files[0]
@@ -442,21 +389,43 @@ function saveTravel() {
 
     }
 
+
+    // ========================================================
+    // 사진을 새로 선택하지 않은 경우
+    // ========================================================
+
     else {
 
-        createTravelData(
+        let oldImage = "";
+
+
+        // 수정 중이면 기존 사진 유지
+        if (
+            editingTravelIndex !== null &&
+            travelData[editingTravelIndex]
+        ) {
+
+            oldImage =
+                travelData[
+                    editingTravelIndex
+                ].image || "";
+
+        }
+
+
+        saveOrUpdateTravel(
 
             name,
 
-            category,
+            categoryValue,
 
             date,
 
-            rating,
+            ratingValue,
 
-            review,
+            reviewValue,
 
-            "",
+            oldImage,
 
             lat,
 
@@ -469,129 +438,247 @@ function saveTravel() {
 }
 
 
-// =============================
-// 데이터 생성
-// =============================
+// ============================================================
+// 실제 여행기록 저장 / 수정
+// ============================================================
 
-function createTravelData(
+function saveOrUpdateTravel(
 
     name,
-
     category,
-
     date,
-
     rating,
-
     review,
-
     image,
-
     lat,
-
     lng
 
 ) {
 
 
-    const data = {
+    // ========================================================
+    // 기존 여행기록 수정
+    // ========================================================
 
-        id:
-            Date.now(),
+    if (editingTravelIndex !== null) {
 
-        name: name,
-
-        category: category,
-
-        date: date,
-
-        rating: rating,
-
-        review: review,
-
-        image: image,
-
-        lat: lat,
-
-        lng: lng
-
-    };
+        const oldData =
+            travelData[
+                editingTravelIndex
+            ];
 
 
-    // 배열 추가
+        if (!oldData) {
 
-    travelData.push(
-        data
-    );
+            alert(
+                "수정할 여행기록을 찾을 수 없습니다."
+            );
+
+            editingTravelIndex = null;
+
+            return;
+
+        }
 
 
-    // 저장
+        travelData[
+            editingTravelIndex
+        ] = {
+
+            id:
+                oldData.id,
+
+            name:
+                name,
+
+            category:
+                category,
+
+            date:
+                date,
+
+            rating:
+                rating,
+
+            review:
+                review,
+
+            image:
+                image,
+
+            lat:
+                lat,
+
+            lng:
+                lng,
+
+            sticker:
+                oldData.sticker || ""
+
+        };
+
+
+        alert(
+            "여행기록이 수정되었습니다."
+        );
+
+    }
+
+
+    // ========================================================
+    // 새 여행기록 등록
+    // ========================================================
+
+    else {
+
+        const data = {
+
+            id:
+                Date.now(),
+
+            name:
+                name,
+
+            category:
+                category,
+
+            date:
+                date,
+
+            rating:
+                rating,
+
+            review:
+                review,
+
+            image:
+                image,
+
+            lat:
+                lat,
+
+            lng:
+                lng,
+
+            sticker:
+                ""
+
+        };
+
+
+        travelData.push(
+            data
+        );
+
+
+        alert(
+            "여행기록이 등록되었습니다."
+        );
+
+    }
+
+
+    // ========================================================
+    // localStorage 저장
+    // ========================================================
 
     localStorage.setItem(
-
         "travelData",
-
         JSON.stringify(
             travelData
         )
-
     );
 
 
-    // 마커 생성
+    // ========================================================
+    // 기존 마커 전부 제거
+    // ========================================================
 
-    createMarker(
-        data
+    markers.forEach(
+        function (marker) {
+
+            map.removeLayer(
+                marker
+            );
+
+        }
     );
 
 
-    // 지도 오른쪽 여행기록 출력
+    markers = [];
+
+
+    // ========================================================
+    // 마커 다시 생성
+    // ========================================================
+
+    loadMarkers();
+
+
+    // ========================================================
+    // 화면 갱신
+    // ========================================================
 
     renderReview();
 
-
-    // 개인 홈 여행기록 출력
-
     renderTravelFeed();
-
-
-    // 개인 홈 여행기록 / 저장장소 숫자 업데이트
 
     updateTravelCount();
 
 
-    // 초기화
+    // ========================================================
+    // 폼 초기화
+    // ========================================================
 
     resetForm();
 
 
-    // 모달 닫기
+    // 수정 모드 종료
+    editingTravelIndex = null;
 
+
+    // 저장 버튼 원래대로
+    resetSaveButton();
+
+
+    // 모달 닫기
     closeModal();
 
 }
 
 
-// =============================
+// ============================================================
+// 저장 버튼 문구 원래대로
+// ============================================================
+
+function resetSaveButton() {
+
+    const saveBtn =
+        document.getElementById("saveBtn");
+
+    if (saveBtn) {
+
+        saveBtn.textContent =
+            "여행기록 저장";
+
+    }
+
+}
+
+
+// ============================================================
 // 마커 생성
-// =============================
+// ============================================================
 
 function createMarker(data) {
 
-
     const marker =
         L.marker(
-
             [
-
                 data.lat,
-
                 data.lng
-
             ]
-
         )
-
             .addTo(map);
 
 
@@ -600,21 +687,23 @@ function createMarker(data) {
         <div class="popup">
 
             <h3>
-                ${data.name}
+                ${data.name || ""}
             </h3>
 
             <p>
-                ${data.category}
+                ${data.category || ""}
             </p>
 
             <p>
-                ${"⭐".repeat(
-                    Number(data.rating)
-                )}
+                ${
+                    "⭐".repeat(
+                        Number(data.rating || 0)
+                    )
+                }
             </p>
 
             <p>
-                ${data.review}
+                ${data.review || ""}
             </p>
 
         </div>
@@ -629,15 +718,13 @@ function createMarker(data) {
 }
 
 
-// =============================
+// ============================================================
 // 저장된 마커 불러오기
-// =============================
+// ============================================================
 
 function loadMarkers() {
 
-
     travelData.forEach(
-
         function (data) {
 
             createMarker(
@@ -645,42 +732,78 @@ function loadMarkers() {
             );
 
         }
-
     );
 
 }
 
 
-// 실행
+// ============================================================
+// 처음 지도에 마커 표시
+// ============================================================
 
 loadMarkers();
 
 
-// =============================
+// ============================================================
 // 입력 초기화
-// =============================
+// ============================================================
 
 function resetForm() {
 
+    const placeName =
+        document.getElementById("placeName");
 
-    document.getElementById(
-        "placeName"
-    ).value = "";
+    const category =
+        document.getElementById("category");
+
+    const visitDate =
+        document.getElementById("visitDate");
+
+    const rating =
+        document.getElementById("rating");
+
+    const review =
+        document.getElementById("review");
+
+    const photo =
+        document.getElementById("photo");
 
 
-    document.getElementById(
-        "review"
-    ).value = "";
+    if (placeName) {
 
+        placeName.value = "";
 
-    document.getElementById(
-        "visitDate"
-    ).value = "";
+    }
 
+    if (category) {
 
-    document.getElementById(
-        "photo"
-    ).value = "";
+        category.value = "";
+
+    }
+
+    if (visitDate) {
+
+        visitDate.value = "";
+
+    }
+
+    if (rating) {
+
+        rating.value = 5;
+
+    }
+
+    if (review) {
+
+        review.value = "";
+
+    }
+
+    if (photo) {
+
+        photo.value = "";
+
+    }
 
 
     currentLatLng = null;
@@ -688,18 +811,11 @@ function resetForm() {
 }
 
 
-// =====================================
-// Part 3 / 3
-// 리뷰 출력 + 검색 + 즐겨찾기
-// =====================================
-
-
-// =============================
-// 리뷰 목록 출력
-// =============================
+// ============================================================
+// 여행기록 리뷰 목록
+// ============================================================
 
 function renderReview() {
-
 
     const reviewList =
         document.getElementById(
@@ -738,9 +854,7 @@ function renderReview() {
         .slice()
         .reverse()
         .forEach(
-
             function (data) {
-
 
                 const item =
                     document.createElement(
@@ -755,11 +869,11 @@ function renderReview() {
                 item.innerHTML = `
 
                     <h3>
-                        ${data.name}
+                        ${data.name || ""}
                     </h3>
 
                     <p>
-                        ${data.category}
+                        ${data.category || ""}
                     </p>
 
                     <p>
@@ -767,13 +881,17 @@ function renderReview() {
                     </p>
 
                     <p>
-                        ${"⭐".repeat(
-                            Number(data.rating)
-                        )}
+                        ${
+                            "⭐".repeat(
+                                Number(
+                                    data.rating || 0
+                                )
+                            )
+                        }
                     </p>
 
                     <p>
-                        ${data.review}
+                        ${data.review || ""}
                     </p>
 
                     ${
@@ -782,15 +900,14 @@ function renderReview() {
                             ?
 
                             `
-
-                            <img src="${data.image}">
-
+                            <img
+                                src="${data.image}"
+                                alt="여행 사진">
                             `
 
                             :
 
                             ""
-
                     }
 
                     <button
@@ -809,22 +926,18 @@ function renderReview() {
                 );
 
             }
-
         );
 
 }
 
 
-// =============================
-// 삭제 기능
-// =============================
+// ============================================================
+// 지도 여행기록 삭제
+// ============================================================
 
 document.addEventListener(
-
     "click",
-
     function (e) {
-
 
         if (
             e.target.classList.contains(
@@ -832,85 +945,81 @@ document.addEventListener(
             )
         ) {
 
-
             const id =
                 Number(
                     e.target.dataset.id
                 );
 
 
+            if (
+                !confirm(
+                    "이 여행기록을 삭제하시겠습니까?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
             travelData =
                 travelData.filter(
+                    function (item) {
 
-                    item =>
-                        item.id !== id
+                        return item.id !== id;
 
+                    }
                 );
 
 
             localStorage.setItem(
-
                 "travelData",
-
                 JSON.stringify(
                     travelData
                 )
-
             );
 
 
-            // 마커 전체 삭제
-
+            // 마커 삭제
             markers.forEach(
-
-                marker =>
+                function (marker) {
 
                     map.removeLayer(
                         marker
-                    )
+                    );
 
+                }
             );
 
 
             markers = [];
 
 
+            // 마커 다시 생성
             loadMarkers();
 
 
-            // 지도 오른쪽 여행기록 갱신
-
+            // 화면 갱신
             renderReview();
-
-
-            // 개인 홈 여행기록 갱신
 
             renderTravelFeed();
 
-
-            // 개인 홈 숫자 갱신
-
             updateTravelCount();
-
-
-            resetForm();
 
         }
 
     }
-
 );
 
 
-// =============================
-// 검색 기능
-// =============================
+// ============================================================
+// 검색
+// ============================================================
 
 const searchBtn =
     document.getElementById(
         "searchBtn"
     );
-
 
 if (searchBtn) {
 
@@ -925,13 +1034,10 @@ const searchInput =
         "searchInput"
     );
 
-
 if (searchInput) {
 
     searchInput.addEventListener(
-
         "keydown",
-
         function (e) {
 
             if (e.key === "Enter") {
@@ -941,7 +1047,6 @@ if (searchInput) {
             }
 
         }
-
     );
 
 }
@@ -949,11 +1054,10 @@ if (searchInput) {
 
 function searchPlace() {
 
-
     const keyword =
         document.getElementById(
             "searchInput"
-        ).value;
+        ).value.trim();
 
 
     if (!keyword) {
@@ -964,24 +1068,23 @@ function searchPlace() {
 
 
     fetch(
-
-        `https://nominatim.openstreetmap.org/search?format=json&q=${keyword}`
-
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(keyword)}`
     )
 
         .then(
+            function (response) {
 
-            response =>
-                response.json()
+                return response.json();
 
+            }
         )
 
         .then(
+            function (result) {
 
-            result => {
-
-
-                if (result.length === 0) {
+                if (
+                    result.length === 0
+                ) {
 
                     alert(
                         "장소를 찾을 수 없습니다."
@@ -1005,137 +1108,116 @@ function searchPlace() {
 
 
                 map.setView(
-
                     [
-
                         lat,
-
                         lng
-
                     ],
-
                     15
-
                 );
 
 
                 L.marker(
-
                     [
-
                         lat,
-
                         lng
-
                     ]
-
                 )
-
                     .addTo(map)
-
                     .bindPopup(
-
                         keyword
-
                     )
-
                     .openPopup();
 
             }
-
         )
 
         .catch(
+            function (error) {
 
-            error => {
-
-                console.log(error);
+                console.log(
+                    error
+                );
 
                 alert(
                     "검색 오류"
                 );
 
             }
-
         );
 
 }
 
 
-// =============================
+// ============================================================
 // 즐겨찾기
-// =============================
+// ============================================================
 
 const favoriteBtn =
     document.getElementById(
         "favoriteBtn"
     );
 
-
 if (favoriteBtn) {
 
-    favoriteBtn.onclick = () => {
+    favoriteBtn.onclick =
+        function () {
+
+            const favorites =
+                travelData.filter(
+                    function (item) {
+
+                        return item.favorite === true;
+
+                    }
+                );
 
 
-        const favorites =
-            travelData.filter(
+            if (
+                favorites.length === 0
+            ) {
 
-                item =>
+                alert(
+                    "즐겨찾기가 없습니다."
+                );
 
-                    item.favorite === true
-
-            );
-
-
-        if (
-            favorites.length === 0
-        ) {
-
-            alert(
-                "즐겨찾기가 없습니다."
-            );
-
-            return;
-
-        }
-
-
-        let text =
-            "❤️ 즐겨찾기\n\n";
-
-
-        favorites.forEach(
-
-            item => {
-
-                text +=
-                    "• "
-                    +
-                    item.name
-                    +
-                    "\n";
+                return;
 
             }
 
-        );
+
+            let text =
+                "❤️ 즐겨찾기\n\n";
 
 
-        alert(text);
+            favorites.forEach(
+                function (item) {
 
-    };
+                    text +=
+                        "• " +
+                        item.name +
+                        "\n";
+
+                }
+            );
+
+
+            alert(
+                text
+            );
+
+        };
 
 }
 
 
-// =====================================
-// 사이드바 열기
-// =====================================
+// ============================================================
+// 사이드바
+// ============================================================
 
 const menuBtn =
     document.getElementById(
         "menuBtn"
     );
-
 
 const sidebar =
     document.getElementById(
@@ -1145,20 +1227,25 @@ const sidebar =
 
 if (menuBtn) {
 
-    menuBtn.onclick = function () {
+    menuBtn.onclick =
+        function () {
 
-        sidebar.classList.add(
-            "active"
-        );
+            if (sidebar) {
 
-    };
+                sidebar.classList.add(
+                    "active"
+                );
+
+            }
+
+        };
 
 }
 
 
-// =========================
+// ============================================================
 // 사이드바 닫기
-// =========================
+// ============================================================
 
 const closeSidebarBtn =
     document.getElementById(
@@ -1168,33 +1255,39 @@ const closeSidebarBtn =
 
 if (closeSidebarBtn) {
 
-    closeSidebarBtn.onclick = function () {
+    closeSidebarBtn.onclick =
+        function () {
 
-        sidebar.classList.remove(
-            "active"
-        );
+            if (sidebar) {
 
-    };
+                sidebar.classList.remove(
+                    "active"
+                );
+
+            }
+
+        };
 
 }
 
 
-// =========================
+// ============================================================
 // 페이지 전환
-// =========================
+// ============================================================
 
 function showPage(pageId) {
 
-
     document
         .querySelectorAll(".page")
-        .forEach(page => {
+        .forEach(
+            function (page) {
 
-            page.classList.remove(
-                "active"
-            );
+                page.classList.remove(
+                    "active"
+                );
 
-        });
+            }
+        );
 
 
     const targetPage =
@@ -1220,11 +1313,10 @@ function showPage(pageId) {
     );
 
 
-    // =========================
     // 개인 홈
-    // =========================
-
-    if (pageId === "mypage") {
+    if (
+        pageId === "mypage"
+    ) {
 
         renderTravelFeed();
 
@@ -1235,12 +1327,11 @@ function showPage(pageId) {
 }
 
 
-// =========================
-// 개인 홈 여행 기록 개수
-// =========================
+// ============================================================
+// 개인 홈 여행기록 개수
+// ============================================================
 
 function updateTravelCount() {
-
 
     const tripCount =
         document.getElementById(
@@ -1272,34 +1363,34 @@ function updateTravelCount() {
 }
 
 
-// =========================
+// ============================================================
 // 개인 홈 여행 피드
-// =========================
+// ============================================================
 
 function renderTravelFeed() {
 
-
-    const feed =
+    const travelFeed =
         document.getElementById(
             "travelFeed"
         );
 
 
-    if (!feed) {
+    if (!travelFeed) {
 
         return;
 
     }
 
 
-    feed.innerHTML = "";
+    travelFeed.innerHTML = "";
 
 
-    // 여행 기록이 없는 경우
+    // 기록이 없는 경우
+    if (
+        travelData.length === 0
+    ) {
 
-    if (travelData.length === 0) {
-
-        feed.innerHTML = `
+        travelFeed.innerHTML = `
 
             <div class="emptyFeed">
 
@@ -1319,50 +1410,405 @@ function renderTravelFeed() {
 
 
     // 최신 기록부터 표시
-
     travelData
         .slice()
         .reverse()
-        .forEach(data => {
+        .forEach(
+            function (travel, reverseIndex) {
+
+                // 원래 배열의 실제 index
+                const index =
+                    travelData.length -
+                    1 -
+                    reverseIndex;
 
 
-            feed.innerHTML += `
+                const card =
+                    document.createElement(
+                        "div"
+                    );
 
-                <div class="travelCard">
 
-                    <img
-                        src="${data.image || "img/noimage.jpg"}"
-                        alt="${data.name}">
+                card.className =
+                    "travelCard";
 
-                    <div class="travelOverlay">
 
-                        📍 ${data.name}
+                // 사진
+                let imageHTML = "";
+
+
+                if (travel.image) {
+
+                    imageHTML = `
+
+                        <img
+                            src="${travel.image}"
+                            class="travelCardImage"
+                            alt="${travel.name || "여행기록"}">
+
+                    `;
+
+                }
+
+                else {
+
+                    imageHTML = `
+
+                        <div class="travelCardNoImage">
+
+                            📷
+
+                        </div>
+
+                    `;
+
+                }
+
+
+                // 별점
+                const rating =
+                    "★".repeat(
+                        Number(
+                            travel.rating || 0
+                        )
+                    ) +
+                    "☆".repeat(
+                        5 -
+                        Number(
+                            travel.rating || 0
+                        )
+                    );
+
+
+                card.innerHTML = `
+
+                    ${imageHTML}
+
+
+                    ${
+                        travel.sticker
+
+                            ?
+
+                            `
+                            <div class="travelCardSticker">
+
+                                ${travel.sticker}
+
+                            </div>
+                            `
+
+                            :
+
+                            ""
+                    }
+
+
+                    <div class="travelCardContent">
+
+                        <div class="travelCardTitle">
+
+                            ${travel.name || "이름 없음"}
+
+                        </div>
+
+
+                        <div class="travelCardCategory">
+
+                            ${travel.category || "기타"}
+
+                        </div>
+
+
+                        <div class="travelCardDate">
+
+                            📅 ${travel.date || ""}
+
+                        </div>
+
+
+                        <div class="travelCardRating">
+
+                            ${rating}
+
+                        </div>
+
+
+                        <div class="travelCardReview">
+
+                            ${
+                                travel.review ||
+                                "작성된 후기가 없습니다."
+                            }
+
+                        </div>
+
+
+                        <div class="travelCardButtons">
+
+                            <button
+                                class="editTravelBtn"
+                                onclick="editTravelRecord(${index})">
+
+                                ✏️ 수정
+
+                            </button>
+
+
+                            <button
+                                class="deleteTravelBtn"
+                                onclick="deleteTravelRecord(${index})">
+
+                                🗑️ 삭제
+
+                            </button>
+
+                        </div>
 
                     </div>
 
-                </div>
+                `;
 
-            `;
 
-        });
+                travelFeed.appendChild(
+                    card
+                );
+
+            }
+        );
 
 }
 
-// =====================================
+
+// ============================================================
+// 개인 홈 여행기록 수정
+// ============================================================
+
+function editTravelRecord(index) {
+
+    const record =
+        travelData[index];
+
+
+    if (!record) {
+
+        alert(
+            "여행기록을 찾을 수 없습니다."
+        );
+
+        return;
+
+    }
+
+
+    // 수정할 기록의 index 저장
+    editingTravelIndex =
+        index;
+
+
+    // 기존 데이터 입력
+    const placeName =
+        document.getElementById(
+            "placeName"
+        );
+
+    const category =
+        document.getElementById(
+            "category"
+        );
+
+    const visitDate =
+        document.getElementById(
+            "visitDate"
+        );
+
+    const rating =
+        document.getElementById(
+            "rating"
+        );
+
+    const review =
+        document.getElementById(
+            "review"
+        );
+
+
+    if (placeName) {
+
+        placeName.value =
+            record.name || "";
+
+    }
+
+
+    if (category) {
+
+        category.value =
+            record.category || "";
+
+    }
+
+
+    if (visitDate) {
+
+        visitDate.value =
+            record.date || "";
+
+    }
+
+
+    if (rating) {
+
+        rating.value =
+            record.rating || 5;
+
+    }
+
+
+    if (review) {
+
+        review.value =
+            record.review || "";
+
+    }
+
+
+    // 기존 위치 기억
+    if (
+        record.lat !== undefined &&
+        record.lng !== undefined
+    ) {
+
+        currentLatLng = {
+
+            lat:
+                record.lat,
+
+            lng:
+                record.lng
+
+        };
+
+
+        map.setView(
+            [
+                record.lat,
+                record.lng
+            ],
+            15
+        );
+
+    }
+
+
+    // 사진 input은 보안상 기존 파일을 넣을 수 없음
+    const photo =
+        document.getElementById(
+            "photo"
+        );
+
+    if (photo) {
+
+        photo.value = "";
+
+    }
+
+
+    // 저장 버튼 문구 변경
+    const saveBtn =
+        document.getElementById(
+            "saveBtn"
+        );
+
+    if (saveBtn) {
+
+        saveBtn.textContent =
+            "여행기록 수정";
+
+    }
+
+
+    // 등록창 열기
+    openModal();
+
+}
+
+
+// ============================================================
+// 개인 홈 여행기록 삭제
+// ============================================================
+
+function deleteTravelRecord(index) {
+
+    if (
+        !confirm(
+            "이 여행기록을 삭제하시겠습니까?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    travelData.splice(
+        index,
+        1
+    );
+
+
+    localStorage.setItem(
+        "travelData",
+        JSON.stringify(
+            travelData
+        )
+    );
+
+
+    // 마커 삭제
+    markers.forEach(
+        function (marker) {
+
+            map.removeLayer(
+                marker
+            );
+
+        }
+    );
+
+
+    markers = [];
+
+
+    // 마커 다시 생성
+    loadMarkers();
+
+
+    // 화면 갱신
+    renderReview();
+
+    renderTravelFeed();
+
+    updateTravelCount();
+
+
+    alert(
+        "여행기록이 삭제되었습니다."
+    );
+
+}
+
+
+// ============================================================
 // 커뮤니티
-// =====================================
-
-
-// =============================
-// 커뮤니티 글 데이터
-// =============================
+// ============================================================
 
 let communityPosts = [];
 
 
-// =============================
-// 저장된 글 불러오기
-// =============================
+// ============================================================
+// 커뮤니티 데이터 불러오기
+// ============================================================
 
 const savedPosts =
     localStorage.getItem(
@@ -1375,9 +1821,13 @@ if (savedPosts) {
     try {
 
         communityPosts =
-            JSON.parse(savedPosts);
+            JSON.parse(
+                savedPosts
+            );
 
-    } catch (error) {
+    }
+
+    catch (error) {
 
         console.error(
             "커뮤니티 글을 불러올 수 없습니다.",
@@ -1391,9 +1841,9 @@ if (savedPosts) {
 }
 
 
-// =============================
+// ============================================================
 // 글쓰기 버튼
-// =============================
+// ============================================================
 
 const writePostBtn =
     document.getElementById(
@@ -1409,9 +1859,9 @@ if (writePostBtn) {
 }
 
 
-// =============================
+// ============================================================
 // 글쓰기 모달 열기
-// =============================
+// ============================================================
 
 function openPostModal() {
 
@@ -1432,9 +1882,9 @@ function openPostModal() {
 }
 
 
-// =============================
+// ============================================================
 // 글쓰기 모달 닫기
-// =============================
+// ============================================================
 
 function closePostModal() {
 
@@ -1455,7 +1905,9 @@ function closePostModal() {
 }
 
 
-// 닫기 버튼
+// ============================================================
+// 커뮤니티 닫기
+// ============================================================
 
 const closePostModalBtn =
     document.getElementById(
@@ -1471,8 +1923,6 @@ if (closePostModalBtn) {
 }
 
 
-// 취소 버튼
-
 const cancelPostBtn =
     document.getElementById(
         "cancelPostBtn"
@@ -1487,9 +1937,9 @@ if (cancelPostBtn) {
 }
 
 
-// =============================
-// 글 저장 버튼
-// =============================
+// ============================================================
+// 커뮤니티 저장 버튼
+// ============================================================
 
 const savePostBtn =
     document.getElementById(
@@ -1505,12 +1955,11 @@ if (savePostBtn) {
 }
 
 
-// =============================
-// 글 저장
-// =============================
+// ============================================================
+// 커뮤니티 글 저장
+// ============================================================
 
 function saveCommunityPost() {
-
 
     const title =
         document.getElementById(
@@ -1530,8 +1979,6 @@ function saveCommunityPost() {
         );
 
 
-    // 제목 검사
-
     if (!title) {
 
         alert(
@@ -1542,8 +1989,6 @@ function saveCommunityPost() {
 
     }
 
-
-    // 내용 검사
 
     if (!content) {
 
@@ -1556,9 +2001,9 @@ function saveCommunityPost() {
     }
 
 
-    // 사진이 있는 경우
-
     if (
+        imageInput &&
+        imageInput.files &&
         imageInput.files.length > 0
     ) {
 
@@ -1591,13 +2036,9 @@ function saveCommunityPost() {
     else {
 
         createCommunityPost(
-
             title,
-
             content,
-
             ""
-
         );
 
     }
@@ -1605,20 +2046,17 @@ function saveCommunityPost() {
 }
 
 
-// =============================
+// ============================================================
 // 커뮤니티 글 생성
-// =============================
+// ============================================================
 
 function createCommunityPost(
 
     title,
-
     content,
-
     image
 
 ) {
-
 
     const post = {
 
@@ -1645,32 +2083,21 @@ function createCommunityPost(
     };
 
 
-    // 글 추가
-
     communityPosts.push(
         post
     );
 
 
-    // localStorage 저장
-
     localStorage.setItem(
-
         "communityPosts",
-
         JSON.stringify(
             communityPosts
         )
-
     );
 
 
-    // 커뮤니티 피드 갱신
-
     renderCommunityFeed();
 
-
-    // 입력 초기화
 
     document.getElementById(
         "postTitle"
@@ -1687,19 +2114,16 @@ function createCommunityPost(
     ).value = "";
 
 
-    // 모달 닫기
-
     closePostModal();
 
 }
 
 
-// =============================
-// 커뮤니티 피드 출력
-// =============================
+// ============================================================
+// 커뮤니티 피드
+// ============================================================
 
 function renderCommunityFeed() {
-
 
     const feed =
         document.getElementById(
@@ -1717,8 +2141,6 @@ function renderCommunityFeed() {
     feed.innerHTML = "";
 
 
-    // 글이 없을 경우
-
     if (
         communityPosts.length === 0
     ) {
@@ -1728,15 +2150,21 @@ function renderCommunityFeed() {
             <div class="emptyCommunity">
 
                 <div class="emptyCommunityIcon">
+
                     ✈️
+
                 </div>
 
                 <p>
+
                     아직 작성된 글이 없습니다.
+
                 </p>
 
                 <span>
+
                     첫 번째 여행 이야기를 공유해보세요!
+
                 </span>
 
             </div>
@@ -1748,15 +2176,11 @@ function renderCommunityFeed() {
     }
 
 
-    // 최신 글부터 표시
-
     communityPosts
         .slice()
         .reverse()
         .forEach(
-
             function (post) {
-
 
                 const card =
                     document.createElement(
@@ -1792,16 +2216,25 @@ function renderCommunityFeed() {
                     <div class="communityPostContent">
 
                         <h3>
+
                             ${post.title}
+
                         </h3>
 
+
                         <p class="postDate">
+
                             ${post.date}
+
                         </p>
 
+
                         <p class="postText">
+
                             ${post.content}
+
                         </p>
+
 
                         <div class="postActions">
 
@@ -1812,6 +2245,7 @@ function renderCommunityFeed() {
                                 ❤️ ${post.likes}
 
                             </button>
+
 
                             <button
                                 class="deletePostBtn"
@@ -1833,31 +2267,25 @@ function renderCommunityFeed() {
                 );
 
             }
-
         );
 
 }
 
 
-// =============================
-// 좋아요 + 삭제
-// =============================
+// ============================================================
+// 커뮤니티 좋아요 / 삭제
+// ============================================================
 
 document.addEventListener(
-
     "click",
-
     function (e) {
 
-
         // 좋아요
-
         if (
             e.target.classList.contains(
                 "likePostBtn"
             )
         ) {
-
 
             const id =
                 Number(
@@ -1867,10 +2295,11 @@ document.addEventListener(
 
             const post =
                 communityPosts.find(
+                    function (item) {
 
-                    item =>
-                        item.id === id
+                        return item.id === id;
 
+                    }
                 );
 
 
@@ -1882,13 +2311,10 @@ document.addEventListener(
 
 
             localStorage.setItem(
-
                 "communityPosts",
-
                 JSON.stringify(
                     communityPosts
                 )
-
             );
 
 
@@ -1898,13 +2324,11 @@ document.addEventListener(
 
 
         // 삭제
-
         if (
             e.target.classList.contains(
                 "deletePostBtn"
             )
         ) {
-
 
             const id =
                 Number(
@@ -1914,21 +2338,19 @@ document.addEventListener(
 
             communityPosts =
                 communityPosts.filter(
+                    function (item) {
 
-                    item =>
-                        item.id !== id
+                        return item.id !== id;
 
+                    }
                 );
 
 
             localStorage.setItem(
-
                 "communityPosts",
-
                 JSON.stringify(
                     communityPosts
                 )
-
             );
 
 
@@ -1937,13 +2359,48 @@ document.addEventListener(
         }
 
     }
-
 );
 
 
-// =============================
-// 페이지가 로드될 때 피드 표시
-// =============================
+// ============================================================
+// 페이지 로드 시 커뮤니티 피드
+// ============================================================
 
 renderCommunityFeed();
 
+
+// ============================================================
+// 페이지 로드 시 여행기록 표시
+// ============================================================
+
+renderReview();
+
+renderTravelFeed();
+
+updateTravelCount();
+
+
+// ============================================================
+// 다른 코드에서 사용할 수 있도록 전역 함수 유지
+// ============================================================
+
+window.renderTravelFeed =
+    renderTravelFeed;
+
+window.editTravelRecord =
+    editTravelRecord;
+
+window.deleteTravelRecord =
+    deleteTravelRecord;
+
+window.renderReview =
+    renderReview;
+
+window.updateTravelCount =
+    updateTravelCount;
+
+window.openModal =
+    openModal;
+
+window.closeModal =
+    closeModal;

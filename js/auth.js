@@ -31,11 +31,9 @@ if (signupBtn) {
         }
 
         users.push({
-
             name: name,
             id: id,
             pw: pw
-
         });
 
         localStorage.setItem("users", JSON.stringify(users));
@@ -46,10 +44,9 @@ if (signupBtn) {
         document.getElementById("signupId").value = "";
         document.getElementById("signupPw").value = "";
 
+        updateAuthUI();
     };
-
 }
-
 
 
 // ==========================
@@ -68,9 +65,7 @@ if (loginUserBtn) {
         let users = JSON.parse(localStorage.getItem("users")) || [];
 
         const user = users.find(
-
             u => u.id === id && u.pw === pw
-
         );
 
         if (!user) {
@@ -80,26 +75,28 @@ if (loginUserBtn) {
 
         }
 
+        // 로그인 상태 저장
         localStorage.setItem(
-
             "loginUser",
-
             JSON.stringify(user)
-
         );
 
         alert(user.name + "님 환영합니다.");
 
+        // 사용자 정보 표시
         showUserName();
 
+        // 메뉴 버튼 상태 변경
+        updateAuthUI();
+
+        // 메뉴 페이지로 이동
         showPage("menuPage");
 
-        sidebar.classList.remove("active");
-
+        if (typeof sidebar !== "undefined" && sidebar) {
+            sidebar.classList.remove("active");
+        }
     };
-
 }
-
 
 
 // ==========================
@@ -108,18 +105,23 @@ if (loginUserBtn) {
 
 function logout() {
 
-    if (!confirm("로그아웃 하시겠습니까?")) return;
+    if (!confirm("로그아웃 하시겠습니까?")) {
+        return;
+    }
 
+    // 실제 여행기록 삭제
+    localStorage.removeItem("travelData");
+
+    // 기존 여행기록 키도 삭제
+    localStorage.removeItem("travelRecords");
+
+    // 로그인 정보 삭제
     localStorage.removeItem("loginUser");
 
     alert("로그아웃 되었습니다.");
 
-    showUserName();
-
+    location.reload();
 }
-
-
-
 // ==========================
 // 로그인 사용자 표시
 // ==========================
@@ -127,32 +129,38 @@ function logout() {
 function showUserName() {
 
     const user = JSON.parse(
-
         localStorage.getItem("loginUser")
-
     );
 
-    const userName = document.getElementById("userName");
+    const userName =
+        document.getElementById("userName");
 
-    const loginBtn = document.getElementById("loginBtn");
+    const loginBtn =
+        document.getElementById("loginBtn");
 
-    if (!userName || !loginBtn) return;
+    if (!userName || !loginBtn) {
+        return;
+    }
 
+    // 로그인 상태
     if (user) {
 
-        userName.innerHTML = "👋 " + user.name + "님";
+        userName.innerHTML =
+            "👋 " + user.name + "님";
 
         loginBtn.innerHTML = "로그아웃";
 
         loginBtn.onclick = function () {
-
             logout();
-
         };
 
-    } else {
+    }
 
-        userName.innerHTML = "로그인이 필요합니다.";
+    // 로그아웃 상태
+    else {
+
+        userName.innerHTML =
+            "로그인이 필요합니다.";
 
         loginBtn.innerHTML = "로그인";
 
@@ -160,14 +168,64 @@ function showUserName() {
 
             showPage("loginPage");
 
-            sidebar.classList.add("active");
-
+            if (
+                typeof sidebar !== "undefined" &&
+                sidebar
+            ) {
+                sidebar.classList.add("active");
+            }
         };
-
     }
-
 }
 
+
+// ==========================
+// 회원가입 / 로그아웃 버튼 상태
+// ==========================
+
+function updateAuthUI() {
+
+    const user = JSON.parse(
+        localStorage.getItem("loginUser")
+    );
+
+    const signupMenuBtn =
+        document.getElementById("signupMenuBtn");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
+
+
+    // 로그인 상태
+    if (user) {
+
+        if (signupMenuBtn) {
+            signupMenuBtn.style.display = "none";
+        }
+
+        if (logoutBtn) {
+
+            logoutBtn.style.display = "block";
+
+            logoutBtn.onclick = function () {
+                logout();
+            };
+        }
+    }
+
+
+    // 로그아웃 상태
+    else {
+
+        if (signupMenuBtn) {
+            signupMenuBtn.style.display = "block";
+        }
+
+        if (logoutBtn) {
+            logoutBtn.style.display = "none";
+        }
+    }
+}
 
 
 // ==========================
@@ -177,5 +235,6 @@ function showUserName() {
 window.onload = function () {
 
     showUserName();
+    updateAuthUI();
 
 };

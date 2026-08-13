@@ -82,9 +82,9 @@ sidebar.classList.add('active');">
 
     <p id="userName"></p>
 
-        <button onclick="showPage('loginPage')">
-            👤 회원가입
-        </button>
+        <button id="signupMenuBtn" onclick="showPage('loginPage')">
+    👤 회원가입
+</button>
 
         <button onclick="showPage('mypage')">
             🏠 개인 홈
@@ -360,6 +360,197 @@ sidebar.classList.add('active');">
     </div>
 
 </aside>
+
+<!-- ===================== -->
+<!-- 여행기록 수정 모달 -->
+<!-- ===================== -->
+
+<div id="editTravelModal" class="editTravelModal">
+
+    <div class="editTravelModalContent">
+
+        <div class="editTravelHeader">
+
+            <h2>여행기록 수정</h2>
+
+            <button id="closeEditTravelModal">
+                ✕
+            </button>
+
+        </div>
+
+
+        <!-- 장소 이름 -->
+
+        <label>
+            장소 이름
+
+            <input
+                type="text"
+                id="editPlaceName"
+                placeholder="예) 남산타워">
+        </label>
+
+
+        <!-- 카테고리 -->
+
+        <label>
+            카테고리
+
+            <select id="editCategory">
+
+                <option value="기타">기타</option>
+                <option value="맛집">🍜 맛집</option>
+                <option value="카페">☕ 카페</option>
+                <option value="관광지">📸 관광지</option>
+                <option value="숙소">🏨 숙소</option>
+                <option value="쇼핑">🛍 쇼핑</option>
+
+            </select>
+
+        </label>
+
+
+        <!-- 방문 날짜 -->
+
+        <label>
+            방문 날짜
+
+            <input
+                type="date"
+                id="editVisitDate">
+        </label>
+
+
+        <!-- 별점 -->
+
+        <label>
+            별점
+
+            <select id="editRating">
+
+                <option value="5">★★★★★</option>
+                <option value="4">★★★★☆</option>
+                <option value="3">★★★☆☆</option>
+                <option value="2">★★☆☆☆</option>
+                <option value="1">★☆☆☆☆</option>
+
+            </select>
+
+        </label>
+
+
+        <!-- 여행 후기 -->
+
+        <label>
+            여행 후기
+
+            <textarea
+                id="editReview"
+                rows="5"
+                placeholder="여행 후기를 입력하세요."></textarea>
+        </label>
+
+
+        <!-- 스티커 -->
+
+        <label>
+            스티커
+
+            <div class="editStickerSection">
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="✈️">
+                    ✈️
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="❤️">
+                    ❤️
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="📸">
+                    📸
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="🌸">
+                    🌸
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="☀️">
+                    ☀️
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="🌊">
+                    🌊
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="🍀">
+                    🍀
+                </button>
+
+                <button
+                    type="button"
+                    class="editStickerBtn"
+                    data-sticker="🗺️">
+                    🗺️
+                </button>
+
+            </div>
+
+            <div id="editSelectedSticker">
+                스티커를 선택해주세요
+            </div>
+
+        </label>
+
+
+        <!-- 사진 -->
+
+        <label>
+            사진 변경
+
+            <input
+                type="file"
+                id="editPhoto"
+                accept="image/*">
+        </label>
+
+
+        <div class="editTravelButtons">
+
+            <button id="saveEditTravelBtn">
+                수정 완료
+            </button>
+
+            <button id="cancelEditTravelBtn">
+                취소
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
     <!-- ===================== -->
     <!-- 지도 -->
