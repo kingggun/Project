@@ -2452,3 +2452,59 @@ button:hover {
     color: #999;
     font-size: 14px;
 }
+
+/* =========================
+   커뮤니티 글쓰기 창 수정
+========================= */
+
+/* 글쓰기 제목이 두 줄로 내려가지 않도록 */
+.community-write-title {
+    white-space: nowrap;
+    word-break: keep-all;
+    width: auto;
+}
+
+/* 글쓰기 창 상단 X 버튼 숨기기 */
+.community-write-close,
+#communityWriteClose,
+.close-write-btn {
+    display: none !important;
+}
+
+/* 등록 / 취소 버튼 */
+.community-write-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* 등록 버튼 */
+.community-write-buttons .submit-btn,
+#communitySubmitBtn,
+#submitCommunityBtn {
+    opacity: 1 !important;
+    color: #ffffff !important;
+    background: #222222 !important;
+    border: 1px solid #222222 !important;
+    cursor: pointer;
+}
+
+/* 취소 버튼 */
+.community-write-buttons .cancel-btn,
+#communityCancelBtn,
+#cancelCommunityBtn {
+    opacity: 1 !important;
+    color: #333333 !important;
+    background: #f5f5f5 !important;
+    border: 1px solid #d5d5d5 !important;
+    cursor: pointer;
+}
+
+/* 마우스를 올렸을 때도 너무 흐려지지 않도록 */
+.community-write-buttons button:hover,
+#communitySubmitBtn:hover,
+#submitCommunityBtn:hover,
+#communityCancelBtn:hover,
+#cancelCommunityBtn:hover {
+    opacity: 0.9 !important;
+}
