@@ -109,15 +109,54 @@ function logout() {
         return;
     }
 
-    // 실제 여행기록 삭제
-    localStorage.removeItem("travelData");
+    // ==========================
+    // 여행기록 삭제
+    // ==========================
 
-    // 기존 여행기록 키도 삭제
+    localStorage.removeItem("travelData");
     localStorage.removeItem("travelRecords");
 
+
+    // ==========================
+    // 즐겨찾기 삭제
+    // ==========================
+
+    // 일반 즐겨찾기 데이터
+    localStorage.removeItem("favorites");
+
+    // 사용자별 즐겨찾기 데이터
+    const loginUser = JSON.parse(
+        localStorage.getItem("loginUser")
+    );
+
+    if (loginUser) {
+
+        localStorage.removeItem(
+            `favorites_${loginUser.id}`
+        );
+
+        localStorage.removeItem(
+            `favorite_${loginUser.id}`
+        );
+
+        localStorage.removeItem(
+            `favoritePosts_${loginUser.id}`
+        );
+
+        localStorage.removeItem(
+            `favoriteRecords_${loginUser.id}`
+        );
+    }
+
+
+    // ==========================
     // 로그인 정보 삭제
+    // ==========================
+
     localStorage.removeItem("loginUser");
 
+
+    // 로그아웃 완료
     alert("로그아웃 되었습니다.");
 
     location.reload();
