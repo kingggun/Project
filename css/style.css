@@ -2454,57 +2454,132 @@ button:hover {
 }
 
 /* =========================
-   커뮤니티 글쓰기 창 수정
+   커뮤니티 글쓰기 버튼 최종 수정
 ========================= */
 
-/* 글쓰기 제목이 두 줄로 내려가지 않도록 */
-.community-write-title {
-    white-space: nowrap;
-    word-break: keep-all;
-    width: auto;
-}
-
-/* 글쓰기 창 상단 X 버튼 숨기기 */
-.community-write-close,
-#communityWriteClose,
-.close-write-btn {
-    display: none !important;
-}
-
-/* 등록 / 취소 버튼 */
-.community-write-buttons {
-    display: flex;
-    gap: 10px;
-    margin-top: 20px;
-}
-
 /* 등록 버튼 */
-.community-write-buttons .submit-btn,
-#communitySubmitBtn,
-#submitCommunityBtn {
-    opacity: 1 !important;
+#savePostBtn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 48px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: #333333 !important;
     color: #ffffff !important;
-    background: #222222 !important;
-    border: 1px solid #222222 !important;
-    cursor: pointer;
-}
 
-/* 취소 버튼 */
-.community-write-buttons .cancel-btn,
-#communityCancelBtn,
-#cancelCommunityBtn {
+    border: 1px solid #333333 !important;
+    border-radius: 10px !important;
+
+    font-size: 15px !important;
+    font-weight: 500 !important;
+
     opacity: 1 !important;
-    color: #333333 !important;
-    background: #f5f5f5 !important;
-    border: 1px solid #d5d5d5 !important;
-    cursor: pointer;
+    visibility: visible !important;
+    filter: none !important;
+
+    cursor: pointer !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
 }
 
-/* 마우스를 올렸을 때도 너무 흐려지지 않도록 */
-.community-write-buttons button:hover,
-#communitySubmitBtn:hover,
-#submitCommunityBtn:hover,
-#communityCancelBtn:hover,
-#cancelCommunityBtn:hover {
-    opacity: 0.9 !important;
+/* 등록 버튼 - 비활성화 상태에서도 선명하게 */
+#savePostBtn:disabled {
+    background: #333333 !important;
+    color: #ffffff !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+
+    cursor: pointer !important;
+}
+
+/* 등록 버튼 hover */
+#savePostBtn:hover {
+    background: #222222 !important;
+    color: #ffffff !important;
+
+    opacity: 1 !important;
+}
+
+
+/* =========================
+   취소 버튼
+========================= */
+
+#cancelPostBtn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 100% !important;
+    height: 48px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    background: #eeeeee !important;
+    color: #333333 !important;
+
+    border: 1px solid #d5d5d5 !important;
+    border-radius: 10px !important;
+
+    font-size: 15px !important;
+    font-weight: 500 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+
+    cursor: pointer !important;
+
+    box-shadow: none !important;
+    text-shadow: none !important;
+}
+
+/* 취소 버튼 - 비활성화 상태에서도 선명하게 */
+#cancelPostBtn:disabled {
+    background: #eeeeee !important;
+    color: #333333 !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+
+    cursor: pointer !important;
+}
+
+/* 취소 버튼 hover */
+#cancelPostBtn:hover {
+    background: #e2e2e2 !important;
+    color: #222222 !important;
+
+    opacity: 1 !important;
+}
+
+
+/* =========================
+   버튼을 감싸는 영역
+========================= */
+
+.postModalButtons {
+    display: flex !important;
+    gap: 10px !important;
+
+    width: 100% !important;
+
+    margin-top: 20px !important;
+}
+
+
+/* 두 버튼 크기 동일 */
+.postModalButtons #savePostBtn,
+.postModalButtons #cancelPostBtn {
+    flex: 1 !important;
 }
