@@ -1994,23 +1994,26 @@ button:hover {
 
 
 /* 여행기록 카드 */
-
 .travelCard {
-    position: relative;
+    position: relative !important;
+}
 
-    background: #ffffff;
+/* 즐겨찾기 하트 - 오른쪽 위 모서리 */
+.travelCard .favorite-heart-btn {
+    position: absolute !important;
+    top: 8px !important;
+    right: 8px !important;
+    bottom: auto !important;
+    left: auto !important;
 
-    border: 1px solid #eeeeee;
+    width: 32px !important;
+    height: 32px !important;
 
-    border-radius: 18px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
 
-    overflow: hidden;
-
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-    transition: 0.2s;
-
-    position: relative;
+    z-index: 10 !important;
 }
 
 
